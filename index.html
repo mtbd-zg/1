@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎄 Merry Christmas</title>
+<title>🎄 Merry Christmas · 雪地流光</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; }
 
   body {
-    background: radial-gradient(ellipse at 50% -10%, #1e2f68 0%, #101636 42%, #05060f 100%);
-    font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(180deg, #0a1128 0%, #1c2f5e 50%, #3b5f8b 100%);
+    font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -27,25 +27,44 @@
     position: absolute;
     background: #fff;
     border-radius: 50%;
-    box-shadow: 0 0 6px 1px rgba(255,255,255,.7);
+    box-shadow: 0 0 8px 2px rgba(255,255,255,.8);
     animation: twinkle 3s infinite ease-in-out;
   }
   @keyframes twinkle {
-    0%, 100% { opacity: .12; transform: scale(.5); }
-    50%      { opacity: 1;   transform: scale(1); }
+    0%, 100% { opacity: .1; transform: scale(.5); }
+    50%      { opacity: 1;  transform: scale(1); }
   }
 
   /* ---------- 雪花画布 ---------- */
   #snow {
     position: fixed; inset: 0;
     pointer-events: none;
-    z-index: 2;
+    z-index: 4; /* 在树的前面，营造景深 */
   }
 
-  /* ---------- 内容 ---------- */
+  /* ---------- 底部雪地 ---------- */
+  .snow-ground {
+    position: fixed;
+    bottom: 0; left: 0; width: 100%; height: 25vh;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.1), #fff);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    z-index: 2;
+    box-shadow: 0 -10px 40px rgba(255,255,255,0.4);
+    pointer-events: none;
+  }
+  .snow-ground::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: -10%; width: 120%; height: 80%;
+    background: #fff;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    box-shadow: 0 -5px 20px rgba(150, 200, 255, 0.5);
+  }
+
+  /* ---------- 内容区域 ---------- */
   .content {
     position: relative;
-    z-index: 3;
+    z-index: 5;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -53,134 +72,166 @@
     height: 100%;
     padding: 12px;
     gap: 4px;
+    margin-top: -5vh; /* 往上提一点，给雪地留空间 */
   }
 
   .header { text-align: center; margin-bottom: 6px; }
 
   .title {
-    font-size: clamp(1.5rem, 5.5vw, 2.6rem);
+    font-size: clamp(1.8rem, 6vw, 3rem);
     font-weight: 800;
-    letter-spacing: .06em;
+    letter-spacing: .08em;
     background: linear-gradient(100deg, #ffd86b 0%, #fffbe6 25%, #ffd86b 50%, #fffbe6 75%, #ffd86b 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     animation: shine 4s linear infinite;
+    text-shadow: 0 0 20px rgba(255,216,107,0.3);
   }
-  @keyframes shine {
-    to { background-position: 200% center; }
-  }
+  @keyframes shine { to { background-position: 200% center; } }
 
   .subtitle {
     margin-top: 8px;
-    font-size: clamp(.72rem, 2.8vw, .9rem);
-    color: rgba(255,255,255,.65);
-    letter-spacing: .18em;
+    font-size: clamp(.8rem, 3vw, .95rem);
+    color: rgba(255,255,255,.85);
+    letter-spacing: .2em;
   }
 
-  /* ---------- 圣诞树 ---------- */
-  .tree-wrap { position: relative; display: flex; justify-content: center; }
+  /* ---------- 圣诞树容器 ---------- */
+  .tree-wrap { 
+    position: relative; 
+    display: flex; 
+    justify-content: center;
+    align-items: flex-end;
+    height: min(62vh, 500px);
+  }
 
   .tree-wrap::before {
     content: '';
     position: absolute;
-    left: 50%; top: 50%;
-    width: 110%; height: 110%;
+    left: 50%; top: 55%;
+    width: 130%; height: 130%;
     transform: translate(-50%, -50%);
-    background: radial-gradient(circle, rgba(80,255,170,.16) 0%, rgba(80,255,170,0) 65%);
-    filter: blur(6px);
-    animation: auraPulse 5s ease-in-out infinite;
+    background: radial-gradient(circle, rgba(255,216,107,.15) 0%, rgba(70,220,140,.08) 40%, transparent 70%);
+    filter: blur(10px);
+    animation: auraPulse 6s ease-in-out infinite;
     pointer-events: none;
   }
   @keyframes auraPulse {
-    0%, 100% { opacity: .7; transform: translate(-50%,-50%) scale(.95); }
-    50%      { opacity: 1;  transform: translate(-50%,-50%) scale(1.06); }
+    0%, 100% { opacity: .6; transform: translate(-50%,-50%) scale(.95); }
+    50%      { opacity: 1;  transform: translate(-50%,-50%) scale(1.05); }
   }
 
   svg.tree {
-    height: min(56vh, 460px);
+    height: 100%;
     width: auto;
     display: block;
     position: relative;
-    filter: drop-shadow(0 0 34px rgba(70,220,140,.22));
+    filter: drop-shadow(0 0 30px rgba(70,220,140,.3));
   }
 
-  /* 彩球闪烁 */
+  /* 彩球呼吸 */
   .orn {
-    animation: ornPulse 2.6s ease-in-out infinite;
+    animation: ornPulse 3s ease-in-out infinite;
     transform-box: fill-box;
     transform-origin: center;
   }
   @keyframes ornPulse {
-    0%, 100% { opacity: .55; transform: scale(.88); }
-    50%      { opacity: 1;   transform: scale(1.08); }
+    0%, 100% { opacity: .6; transform: scale(.85); }
+    50%      { opacity: 1;   transform: scale(1.15); }
   }
 
-  /* 顶星旋转 */
-  .topStar { transform-box: fill-box; transform-origin: center; animation: starSpin 9s linear infinite; }
-  @keyframes starSpin {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-  }
-  .starGlow { animation: glowPulse 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  /* 顶星旋转与发光 */
+  .topStar { transform-box: fill-box; transform-origin: center; animation: starSpin 10s linear infinite; }
+  @keyframes starSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  
+  .starGlow { animation: glowPulse 2.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   @keyframes glowPulse {
-    0%, 100% { opacity: .45; transform: scale(.92); }
-    50%      { opacity: 1;   transform: scale(1.12); }
+    0%, 100% { opacity: .5; transform: scale(.95); }
+    50%      { opacity: 1;   transform: scale(1.15); }
   }
 
-  /* ---------- 音乐按钮 ---------- */
+  /* ======== 核心：环绕流光灯带 ======== */
+  .light-path {
+    fill: none;
+    stroke: #ffd86b;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 8 30; /* 控制光点长度和间距 */
+    filter: drop-shadow(0 0 8px #ffd86b) drop-shadow(0 0 12px #ffaa00);
+    animation: flowLight 4s linear infinite;
+  }
+  .light-path-2 {
+    stroke: #4dd2ff; /* 第二条灯带用蓝色，增加层次 */
+    stroke-width: 3;
+    stroke-dasharray: 5 40;
+    filter: drop-shadow(0 0 8px #4dd2ff) drop-shadow(0 0 12px #0088ff);
+    animation: flowLight 5s linear infinite reverse; /* 反向流动 */
+  }
+  /* 让光点沿着路径流动 */
+  @keyframes flowLight {
+    from { stroke-dashoffset: 0; }
+    to   { stroke-dashoffset: -76; } /* 8+30 的倍数 */
+  }
+
+  /* ---------- UI & 音乐按钮 ---------- */
   .music-btn {
     position: fixed;
     right: 22px;
     bottom: 22px;
-    width: 62px;
-    height: 62px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.22);
-    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.1);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     color: #fff;
-    font-size: 24px;
+    font-size: 26px;
     line-height: 1;
     cursor: pointer;
     display: grid;
     place-items: center;
-    transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+    transition: all .25s ease;
     z-index: 20;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
   }
-  .music-btn:hover { transform: scale(1.09); background: rgba(255,255,255,.18); }
-  .music-btn:active { transform: scale(.96); }
-
+  .music-btn:hover { transform: scale(1.1); background: rgba(255,255,255,.2); }
   .music-btn.playing {
-    background: rgba(255,216,107,.18);
-    border-color: rgba(255,216,107,.55);
-    box-shadow: 0 0 22px rgba(255,216,107,.45), inset 0 0 14px rgba(255,216,107,.18);
+    background: rgba(255,216,107,.25);
+    border-color: rgba(255,216,107,.8);
+    box-shadow: 0 0 25px rgba(255,216,107,.6), inset 0 0 15px rgba(255,216,107,.2);
   }
   .music-btn.playing .icon { animation: noteBounce 1s ease-in-out infinite; }
   @keyframes noteBounce {
     0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-4px); }
+    50%      { transform: translateY(-5px); }
   }
-
   .hint {
     position: fixed;
-    right: 26px;
-    bottom: 96px;
-    font-size: 12px;
-    color: rgba(255,255,255,.55);
-    letter-spacing: .06em;
+    right: 30px;
+    bottom: 100px;
+    font-size: 13px;
+    color: rgba(255,255,255,.7);
+    letter-spacing: .05em;
     z-index: 20;
     transition: opacity .8s ease;
+    background: rgba(0,0,0,0.3);
+    padding: 6px 12px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
   }
-  .hint.hide { opacity: 0; }
+  .hint.hide { opacity: 0; pointer-events: none; }
 </style>
 </head>
 <body>
 
   <!-- 星空 -->
   <div class="stars" id="stars"></div>
+  
+  <!-- 底部雪地 -->
+  <div class="snow-ground"></div>
 
   <!-- 雪花 -->
   <canvas id="snow"></canvas>
@@ -189,97 +240,100 @@
   <div class="content">
     <div class="header">
       <h1 class="title">Merry Christmas</h1>
-      <p class="subtitle">圣 诞 快 乐 · 愿 你 温 暖 如 春</p>
+      <p class="subtitle">雪 夜 奇 缘 · 圣 诞 快 乐</p>
     </div>
 
     <div class="tree-wrap">
       <svg class="tree" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <!-- 树的渐变 -->
           <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#5fe08c"/>
-            <stop offset="100%" stop-color="#167c45"/>
+            <stop offset="0%" stop-color="#4ed57f"/><stop offset="100%" stop-color="#126b3b"/>
           </linearGradient>
           <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4ed57f"/>
-            <stop offset="100%" stop-color="#126b3b"/>
+            <stop offset="0%" stop-color="#42c973"/><stop offset="100%" stop-color="#0e5c33"/>
           </linearGradient>
           <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#42c973"/>
-            <stop offset="100%" stop-color="#0e5c33"/>
+            <stop offset="0%" stop-color="#37bd67"/><stop offset="100%" stop-color="#0a4d2b"/>
           </linearGradient>
-          <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#37bd67"/>
-            <stop offset="100%" stop-color="#0a4d2b"/>
-          </linearGradient>
-
-          <!-- 树干 -->
           <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#3d2411"/>
-            <stop offset="50%" stop-color="#6b4423"/>
-            <stop offset="100%" stop-color="#3d2411"/>
+            <stop offset="0%" stop-color="#3d2411"/><stop offset="50%" stop-color="#6b4423"/><stop offset="100%" stop-color="#3d2411"/>
           </linearGradient>
-
-          <!-- 顶星 -->
           <radialGradient id="starFill" cx="50%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#fffde0"/>
-            <stop offset="60%" stop-color="#ffd84d"/>
-            <stop offset="100%" stop-color="#ff9d00"/>
+            <stop offset="0%" stop-color="#fffde0"/><stop offset="60%" stop-color="#ffd84d"/><stop offset="100%" stop-color="#ff9d00"/>
           </radialGradient>
           <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#ffd86b" stop-opacity=".75"/>
-            <stop offset="55%" stop-color="#ffd86b" stop-opacity=".22"/>
+            <stop offset="0%" stop-color="#ffd86b" stop-opacity=".8"/>
+            <stop offset="50%" stop-color="#ffd86b" stop-opacity=".2"/>
             <stop offset="100%" stop-color="#ffd86b" stop-opacity="0"/>
           </radialGradient>
-
-          <!-- 彩球光晕 -->
           <filter id="ballGlow" x="-200%" y="-200%" width="500%" height="500%">
-            <feGaussianBlur stdDeviation="2.6" result="b"/>
-            <feMerge>
-              <feMergeNode in="b"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
+            <feGaussianBlur stdDeviation="3" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
           </filter>
         </defs>
 
-        <!-- 背景光 -->
-        <circle cx="200" cy="300" r="205" fill="url(#starHalo)" opacity=".22"/>
+        <!-- 背景光晕 -->
+        <circle cx="200" cy="300" r="220" fill="url(#starHalo)" opacity=".25"/>
 
         <!-- 树干 -->
-        <rect x="180" y="428" width="40" height="62" rx="8" fill="url(#trunk)"/>
+        <rect x="180" y="428" width="40" height="65" rx="8" fill="url(#trunk)"/>
 
-        <!-- 第四层（最下） -->
-        <path d="M200,325 L340,458 Q200,484 60,458 Z" fill="url(#g4)"/>
-        <!-- 第三层 -->
-        <path d="M200,245 L312,378 Q200,400 88,378 Z" fill="url(#g3)"/>
-        <!-- 第二层 -->
-        <path d="M200,160 L282,275 Q200,294 118,275 Z" fill="url(#g2)"/>
-        <!-- 第一层（最上） -->
+        <!-- 树体层叠 -->
+        <path d="M200,325 L340,458 Q200,484 60,458 Z" fill="url(#g3)"/>
+        <path d="M200,245 L312,378 Q200,400 88,378 Z" fill="url(#g2)"/>
+        <path d="M200,160 L282,275 Q200,294 118,275 Z" fill="url(#g1)"/>
         <path d="M200,85 L252,190 Q200,206 148,190 Z" fill="url(#g1)"/>
 
-        <!-- 彩球 -->
-        <circle class="orn" cx="176" cy="160" r="6.5" fill="#ff4d6d" filter="url(#ballGlow)" style="animation-delay:-0.2s"/>
-        <circle class="orn" cx="228" cy="157" r="5.5" fill="#4dd2ff" filter="url(#ballGlow)" style="animation-delay:-1.1s"/>
-        <circle class="orn" cx="160" cy="225" r="6.5" fill="#ffd93d" filter="url(#ballGlow)" style="animation-delay:-1.8s"/>
-        <circle class="orn" cx="200" cy="250" r="5.5" fill="#b78bff" filter="url(#ballGlow)" style="animation-delay:-0.7s"/>
-        <circle class="orn" cx="245" cy="222" r="6.5" fill="#ff4d6d" filter="url(#ballGlow)" style="animation-delay:-2.2s"/>
-        <circle class="orn" cx="200" cy="300" r="5.5" fill="#4dd2ff" filter="url(#ballGlow)" style="animation-delay:-1.4s"/>
-        <circle class="orn" cx="150" cy="330" r="6.5" fill="#ffd93d" filter="url(#ballGlow)" style="animation-delay:-0.4s"/>
-        <circle class="orn" cx="252" cy="328" r="6" fill="#ff4d6d" filter="url(#ballGlow)" style="animation-delay:-1.9s"/>
-        <circle class="orn" cx="200" cy="370" r="5.5" fill="#b78bff" filter="url(#ballGlow)" style="animation-delay:-2.5s"/>
-        <circle class="orn" cx="145" cy="405" r="6.5" fill="#4dd2ff" filter="url(#ballGlow)" style="animation-delay:-0.9s"/>
-        <circle class="orn" cx="258" cy="405" r="6.5" fill="#ff4d6d" filter="url(#ballGlow)" style="animation-delay:-1.6s"/>
-        <circle class="orn" cx="200" cy="436" r="7" fill="#ffd93d" filter="url(#ballGlow)" style="animation-delay:-0.1s"/>
+        <!-- ======== 核心：环绕灯带 (利用SVG路径) ======== -->
+        <!-- 黄色主灯带 (螺旋向下) -->
+        <path class="light-path" d="
+          M 200,90 
+          Q 235,120 230,150 T 200,200 
+          Q 130,230 150,280 T 200,340
+          Q 280,360 270,420 T 200,460" />
+          
+        <!-- 蓝色副灯带 (交错) -->
+        <path class="light-path light-path-2" d="
+          M 200,120 
+          Q 160,150 170,180 T 200,230
+          Q 270,260 250,310 T 200,380
+          Q 120,400 130,450 T 200,465" />
 
-        <!-- 树顶星星 -->
+        <!-- 静态彩球 -->
+        <circle class="orn" cx="175" cy="155" r="6" fill="#ff4d6d" filter="url(#ballGlow)" style="animation-delay:-0.2s"/>
+        <circle class="orn" cx="230" cy="200" r="5" fill="#4dd2ff" filter="url(#ballGlow)" style="animation-delay:-1.1s"/>
+        <circle class="orn" cx="155" cy="250" r="6" fill="#ffd93d" filter="url(#ballGlow)" style="animation-delay:-1.8s"/>
+        <circle class="orn" cx="245" cy="280" r="5.5" fill="#b78bff" filter="url(#ballGlow)" style="animation-delay:-0.7s"/>
+        <circle class="orn" cx="140" cy="340" r="6.5" fill="#ff4d6d" filter="url(#ballGlow)" style="animation-delay:-2.2s"/>
+        <circle class="orn" cx="260" cy="360" r="6" fill="#4dd2ff" filter="url(#ballGlow)" style="animation-delay:-1.4s"/>
+        <circle class="orn" cx="170" cy="420" r="7" fill="#ffd93d" filter="url(#ballGlow)" style="animation-delay:-0.4s"/>
+        <circle class="orn" cx="230" cy="440" r="6" fill="#b78bff" filter="url(#ballGlow)" style="animation-delay:-1.9s"/>
+
+        <!-- 顶星 -->
         <g>
-          <circle class="starGlow" cx="200" cy="68" r="48" fill="url(#starHalo)"/>
+          <circle class="starGlow" cx="200" cy="68" r="55" fill="url(#starHalo)"/>
           <g class="topStar">
-            <polygon
-              points="200,38 207.4,57.9 228.5,58.7 211.9,71.9 217.6,92.3 200,80.5 182.4,92.3 188.1,71.9 171.5,58.7 192.6,57.9"
-              fill="url(#starFill)"
-              filter="url(#ballGlow)"/>
+            <polygon points="200,30 208.4,55.9 235.5,56.7 213.9,72.9 220.6,98.3 200,82.5 179.4,98.3 186.1,72.9 164.5,56.7 191.6,55.9" fill="url(#starFill)" filter="url(#ballGlow)"/>
           </g>
+        </g>
+
+        <!-- 树下小雪人与礼物 (装饰) -->
+        <g transform="translate(70, 460)">
+          <!-- 雪人 -->
+          <circle cx="0" cy="20" r="18" fill="#fff" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.2))"/>
+          <circle cx="0" cy="-5" r="12" fill="#fff" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.2))"/>
+          <circle cx="-4" cy="-8" r="2" fill="#333"/><circle cx="4" cy="-8" r="2" fill="#333"/>
+          <polygon points="0,-5 -2,-2 10,0" fill="#ff8c00"/>
+          <!-- 雪人帽子 -->
+          <path d="M -12,-12 Q 0,-25 12,-12 L 14,-8 L -14,-8 Z" fill="#ff4d6d"/>
+        </g>
+        <g transform="translate(310, 470)">
+          <!-- 礼物盒 -->
+          <rect x="-15" y="-15" width="30" height="30" rx="3" fill="#4dd2ff" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.2))"/>
+          <rect x="-15" y="-5" width="30" height="8" fill="#ffd93d"/>
+          <rect x="-4" y="-15" width="8" height="30" fill="#ffd93d"/>
+          <!-- 礼物盒上的小蝴蝶结 -->
+          <path d="M -4,-15 Q -10,-25 0,-15 Q 10,-25 4,-15 Z" fill="#ff4d6d"/>
         </g>
       </svg>
     </div>
@@ -298,62 +352,68 @@
 (function buildStars() {
   const layer = document.getElementById('stars');
   const frag = document.createDocumentFragment();
-  for (let i = 0; i < 90; i++) {
+  for (let i = 0; i < 100; i++) {
     const s = document.createElement('div');
     s.className = 'star';
-    const size = Math.random() * 2 + 0.8;
+    const size = Math.random() * 2.2 + 0.8;
     s.style.left = (Math.random() * 100) + '%';
-    s.style.top = (Math.random() * 72) + '%';
+    s.style.top = (Math.random() * 70) + '%'; // 只在上半部分
     s.style.width = size + 'px';
     s.style.height = size + 'px';
     s.style.animationDelay = (Math.random() * 4) + 's';
-    s.style.animationDuration = (2 + Math.random() * 3.5) + 's';
+    s.style.animationDuration = (2 + Math.random() * 4) + 's';
     frag.appendChild(s);
   }
   layer.appendChild(frag);
 })();
 
 /* =========================================================
-   2. 雪花（Canvas）
+   2. 强化版下雪效果（Canvas）
    ========================================================= */
 (function snowfall() {
   const canvas = document.getElementById('snow');
   const ctx = canvas.getContext('2d');
   let flakes = [];
+  let wind = 0;
 
-  function newFlake() {
+  function newFlake(isBg = false) {
     return {
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      r: Math.random() * 2.4 + 0.6,
-      vy: Math.random() * 0.9 + 0.35,
-      vx: Math.random() * 0.4 - 0.2,
+      r: isBg ? (Math.random() * 1.5 + 0.5) : (Math.random() * 2.5 + 1), // 大小雪花
+      vy: isBg ? (Math.random() * 0.4 + 0.2) : (Math.random() * 1.2 + 0.5),
+      vx: Math.random() * 0.3 - 0.15,
       a: Math.random() * Math.PI * 2,
-      swing: Math.random() * 0.02 + 0.005
+      swing: Math.random() * 0.02 + 0.005,
+      opacity: isBg ? 0.3 : (Math.random() * 0.5 + 0.4)
     };
   }
 
   function resize() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-    const count = Math.min(Math.floor(canvas.width * canvas.height / 11000), 170);
-    flakes = Array.from({ length: count }, newFlake);
+    const count = Math.min(Math.floor(canvas.width * canvas.height / 8000), 200);
+    flakes = Array.from({ length: count }, () => newFlake(Math.random() > 0.6));
   }
 
   function frame() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // 模拟风的轻微变化
+    wind += (Math.random() - 0.5) * 0.01;
+    wind = Math.max(-0.5, Math.min(0.5, wind));
+
     for (const f of flakes) {
       f.y += f.vy;
       f.a += f.swing;
-      f.x += Math.sin(f.a) * 0.7 + f.vx;
+      f.x += Math.sin(f.a) * 0.8 + f.vx + wind;
 
-      if (f.y > canvas.height + 6) { f.y = -6; f.x = Math.random() * canvas.width; }
-      if (f.x > canvas.width + 6)  f.x = -6;
-      if (f.x < -6)                f.x = canvas.width + 6;
+      if (f.y > canvas.height + 10) { f.y = -10; f.x = Math.random() * canvas.width; }
+      if (f.x > canvas.width + 10)  f.x = -10;
+      if (f.x < -10)                f.x = canvas.width + 10;
 
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,' + (0.32 + f.r / 7).toFixed(2) + ')';
+      ctx.fillStyle = `rgba(255,255,255,${f.opacity})`;
       ctx.fill();
     }
     requestAnimationFrame(frame);
@@ -365,12 +425,12 @@
   let rt;
   window.addEventListener('resize', () => {
     clearTimeout(rt);
-    rt = setTimeout(resize, 180);
+    rt = setTimeout(resize, 200);
   });
 })();
 
 /* =========================================================
-   3. 圣诞音乐（Web Audio API 合成 · Jingle Bells）
+   3. 圣诞音乐（Web Audio API）
    ========================================================= */
 (function christmasMusic() {
   const NOTE_FREQ = {
@@ -378,32 +438,23 @@
     G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25
   };
 
-  // 旋律：[音名, 拍数]
+  // Jingle Bells 旋律
   const MELODY = [
-    // Jingle bells, jingle bells
-    ['E4',1], ['E4',1], ['E4',2],
-    ['E4',1], ['E4',1], ['E4',2],
-    // jingle all the way
+    ['E4',1], ['E4',1], ['E4',2], ['E4',1], ['E4',1], ['E4',2],
     ['E4',1], ['G4',1], ['C4',1.5], ['D4',0.5], ['E4',2],
-    // Oh what fun it is to ride
     ['F4',1], ['F4',1], ['F4',1.5], ['F4',0.5],
     ['F4',1], ['E4',1], ['E4',1], ['E4',1],
-    // in a one-horse open sleigh
     ['E4',1], ['D4',1], ['D4',1], ['E4',1],
     ['D4',2], ['G4',2],
-
-    // Jingle bells, jingle bells
-    ['E4',1], ['E4',1], ['E4',2],
-    ['E4',1], ['E4',1], ['E4',2],
+    ['E4',1], ['E4',1], ['E4',2], ['E4',1], ['E4',1], ['E4',2],
     ['E4',1], ['G4',1], ['C4',1.5], ['D4',0.5], ['E4',2],
     ['F4',1], ['F4',1], ['F4',1.5], ['F4',0.5],
     ['F4',1], ['E4',1], ['E4',1], ['E4',1],
-    ['G4',1], ['G4',1], ['F4',1], ['D4',1],
-    ['C4',3]
+    ['G4',1], ['G4',1], ['F4',1], ['D4',1], ['C4',3]
   ];
 
-  const BEAT = 0.40;          // 每拍秒数
-  const LOOKAHEAD = 0.12;     // 调度前瞻
+  const BEAT = 0.40;
+  const LOOKAHEAD = 0.12;
   const MASTER_VOL = 0.5;
 
   let audioCtx = null;
@@ -420,10 +471,8 @@
     masterGain.connect(audioCtx.destination);
   }
 
-  // 铃铛音色
   function playTone(freq, time, dur) {
     const now = time;
-
     const gain = audioCtx.createGain();
     gain.connect(masterGain);
 
@@ -433,30 +482,24 @@
 
     const o2 = audioCtx.createOscillator();
     o2.type = 'sine';
-    o2.frequency.value = freq * 2;      // 泛音，增加铃铛感
-
+    o2.frequency.value = freq * 2;
     const g2 = audioCtx.createGain();
-    g2.gain.value = 0.22;
+    g2.gain.value = 0.25;
     o2.connect(g2);
     g2.connect(gain);
-
     o1.connect(gain);
 
-    const attack = 0.008;
-    const release = Math.min(dur * 1.9, 1.3);
-
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.24, now + attack);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + attack + release);
+    gain.gain.linearRampToValueAtTime(0.2, now + 0.01); // 叮当声，起音快
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 1.8);
 
-    const stopAt = now + attack + release + 0.06;
+    const stopAt = now + dur * 1.8 + 0.1;
     o1.start(now); o1.stop(stopAt);
     o2.start(now); o2.stop(stopAt);
   }
 
   function scheduler() {
     if (!audioCtx) return;
-    // 防止调度器被浏览器节流后音符堆积
     if (nextNoteTime < audioCtx.currentTime - 0.4) {
       nextNoteTime = audioCtx.currentTime + 0.05;
     }
@@ -476,9 +519,9 @@
     const now = audioCtx.currentTime;
     masterGain.gain.cancelScheduledValues(now);
     masterGain.gain.setValueAtTime(0.0001, now);
-    masterGain.gain.linearRampToValueAtTime(MASTER_VOL, now + 0.15);
+    masterGain.gain.linearRampToValueAtTime(MASTER_VOL, now + 0.2);
 
-    nextNoteTime = now + 0.18;
+    nextNoteTime = now + 0.2;
     if (schedulerId) clearInterval(schedulerId);
     schedulerId = setInterval(scheduler, 40);
     scheduler();
@@ -490,10 +533,9 @@
     const now = audioCtx.currentTime;
     masterGain.gain.cancelScheduledValues(now);
     masterGain.gain.setValueAtTime(masterGain.gain.value, now);
-    masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.08);
+    masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.1);
   }
 
-  /* ---- 按钮交互 ---- */
   const btn = document.getElementById('musicBtn');
   const icon = document.getElementById('btnIcon');
   const hint = document.getElementById('hint');
@@ -512,7 +554,6 @@
     }
   });
 
-  // 空格键切换
   window.addEventListener('keydown', (e) => {
     if (e.code === 'Space') { e.preventDefault(); btn.click(); }
   });
