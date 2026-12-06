@@ -3,424 +3,368 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🎄 Merry Christmas 3D</title>
+<title>🎄 Merry Christmas · Pro</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; overflow: hidden; background: #050510; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+  html, body { height: 100%; overflow: hidden; background: #010206; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
   
-  /* 3D 画布容器 */
-  #canvas-container {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    z-index: 1;
-  }
+  #canvas-container { position: absolute; inset: 0; z-index: 1; }
 
-  /* 左侧文字与代码背景 */
+  /* 左侧 UI 层 */
   .ui-layer {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    z-index: 2;
+    position: absolute; inset: 0; z-index: 2;
     pointer-events: none;
-    display: flex;
-    align-items: center;
-    padding-left: 5%;
+    display: flex; align-items: center; padding-left: 8%;
   }
+  .text-content { position: relative; max-width: 500px; }
 
-  .text-content {
-    position: relative;
-    max-width: 500px;
-  }
-
-  /* 艺术字 */
   .title {
     font-family: 'Brush Script MT', 'Dancing Script', cursive, serif;
-    font-size: clamp(3rem, 8vw, 6rem);
+    font-size: clamp(3.5rem, 9vw, 7rem);
     color: #fff;
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 40px rgba(100, 200, 255, 0.5);
-    transform: rotate(-5deg);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 60px rgba(100, 200, 255, 0.6);
+    transform: rotate(-6deg);
     margin-bottom: 20px;
     letter-spacing: 2px;
   }
 
-  /* 副标题 */
   .subtitle {
-    font-size: clamp(1rem, 3vw, 1.5rem);
-    color: rgba(255, 255, 255, 0.8);
-    letter-spacing: 0.5em;
+    font-family: 'Courier New', monospace;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.8em;
     margin-left: 15px;
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
   }
 
-  /* 模拟背后飘浮的代码 */
   .code-bg {
-    position: absolute;
-    top: -50%; left: -20%;
+    position: absolute; top: -50%; left: -30%;
     width: 150%; height: 200%;
-    color: rgba(100, 200, 255, 0.15); /* 极暗的蓝色 */
+    color: rgba(80, 180, 255, 0.2);
     font-family: 'Courier New', Courier, monospace;
-    font-size: 12px;
-    line-height: 1.8;
-    pointer-events: none;
-    z-index: -1;
-    transform: rotate(-10deg);
-    white-space: pre;
-    overflow: hidden;
+    font-size: 13px; line-height: 1.6;
+    pointer-events: none; z-index: -1;
+    transform: rotate(-12deg);
+    white-space: pre; overflow: hidden;
+    mask-image: linear-gradient(to bottom, black 20%, transparent 80%);
+    -webkit-mask-image: linear-gradient(to bottom, black 20%, transparent 80%);
   }
 
   /* 音乐按钮 */
   .music-btn {
-    position: fixed;
-    right: 30px;
-    bottom: 30px;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
+    position: fixed; right: 30px; bottom: 30px;
+    width: 64px; height: 64px; border-radius: 50%;
     border: 1px solid rgba(255,255,255,.3);
     background: rgba(255,255,255,.1);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: #fff;
-    font-size: 24px;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    transition: all 0.3s ease;
-    z-index: 10;
-    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    color: #fff; font-size: 24px; cursor: pointer;
+    display: grid; place-items: center; transition: all 0.3s ease; z-index: 10;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
   }
   .music-btn:hover { transform: scale(1.1); background: rgba(255,255,255,.2); }
   .music-btn.playing {
-    background: rgba(255, 215, 0, 0.2);
-    border-color: rgba(255, 215, 0, 0.6);
-    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    background: rgba(255, 215, 0, 0.25); border-color: rgba(255, 215, 0, 0.8);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
   }
   .music-btn.playing .icon { animation: bounce 1s infinite alternate; }
-  @keyframes bounce { to { transform: translateY(-5px); } }
+  @keyframes bounce { to { transform: translateY(-6px); } }
 
-  /* 加载提示 */
   .loading {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    color: #fff; font-size: 1.2rem;
-    letter-spacing: 2px;
-    z-index: 5;
-    transition: opacity 1s;
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    color: #fff; font-size: 1.2rem; letter-spacing: 4px; z-index: 5;
   }
 </style>
 </head>
 <body>
 
-  <div class="loading" id="loading">正在点亮圣诞树...</div>
-
+  <div class="loading" id="loading">正在渲染 3D 光影...</div>
   <div id="canvas-container"></div>
 
-  <!-- 左侧文字层 -->
   <div class="ui-layer">
     <div class="text-content">
       <div class="code-bg" id="codeBg"></div>
       <h1 class="title">Merry Christmas</h1>
-      <p class="subtitle">圣诞快乐 · 2026</p>
+      <p class="subtitle">圣 诞 快 乐 · 2026</p>
     </div>
   </div>
 
-  <!-- 音乐按钮 -->
-  <button class="music-btn" id="musicBtn" aria-label="播放/暂停">
-    <span class="icon" id="btnIcon">🎵</span>
-  </button>
+  <button class="music-btn" id="musicBtn"><span class="icon" id="btnIcon">🎵</span></button>
 
-  <!-- 引入 Three.js 3D 库 -->
+  <!-- 引入 Three.js 核心及后期处理库 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 
 <script>
 /* =========================================================
-   1. 生成左侧背景飘浮代码 (视觉效果)
+   1. 左侧代码背景
    ========================================================= */
 (function generateCodeBg() {
   const codeEl = document.getElementById('codeBg');
-  const codeSnippets = [
-    "const createTree = () => {",
-    "  const particles = new ParticleSystem();",
-    "  for(let i=0; i<5000; i++) {",
-    "    const r = Math.random() * 10;",
-    "    const theta = Math.random() * Math.PI * 2;",
-    "    const y = Math.random() * 20;",
-    "    particles.add(new Point(r, theta, y));",
-    "  }",
-    "  return particles.render();",
-    "}",
-    "function rotateTree(angle) {",
-    "  matrix.rotateY(angle * 0.01);",
-    "  requestAnimationFrame(loop);",
-    "}",
-    "class SnowParticle {",
-    "  constructor() {",
-    "    this.x = Math.random() * width;",
-    "    this.y = Math.random() * height;",
-    "    this.speed = Math.random() * 2 + 0.5;",
-    "  }",
-    "}",
-    "const lightPath = new THREE.Line();",
-    "lightPath.material.color.setHex(0xffcc00);"
-  ];
-  
-  let str = "";
-  for(let i=0; i<80; i++) {
-    str += codeSnippets[Math.floor(Math.random() * codeSnippets.length)] + "\n";
+  const code = `const tree = new ParticleSystem();
+for(let i=0; i<50000; i++) {
+  const r = Math.random() * 10;
+  const theta = Math.random() * Math.PI * 2;
+  const y = Math.random() * 20;
+  points.add(new Vector3(
+    Math.cos(theta) * r, y, Math.sin(theta) * r
+  ));
+}
+function animate() {
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+const aurora = new ShaderMaterial({...});
+const bloom = new UnrealBloomPass();
+composer.addPass(bloom);
+function rotate() { matrix.rotateY(0.01); }
+class SnowParticle {
+  constructor() {
+    this.x = Math.random(); this.y = Math.random();
   }
+}`;
+  let str = "";
+  for(let i=0; i<60; i++) str += code + "\n\n";
   codeEl.textContent = str;
 })();
 
 /* =========================================================
-   2. Three.js 3D 场景核心代码
+   2. Three.js 3D 渲染 & 泛光特效
    ========================================================= */
 (function init3D() {
   const container = document.getElementById('canvas-container');
-  
-  // 场景与相机
   const scene = new THREE.Scene();
-  // 增加一点背景雾效
-  scene.fog = new THREE.FogExp2(0x050510, 0.002);
+  // 调整背景极深色，让泛光更明显
+  scene.fog = new THREE.FogExp2(0x020308, 0.003);
 
   const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-  camera.position.set(0, 5, 35);
+  camera.position.set(0, 5, 40);
 
-  // 渲染器
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ReinhardToneMapping; // 增强高光
   container.appendChild(renderer.domElement);
 
-  // --- 1. 极光/星空背景 ---
-  const bgGeometry = new THREE.BufferGeometry();
-  const bgCount = 2000;
-  const bgPositions = new Float32Array(bgCount * 3);
-  for (let i = 0; i < bgCount * 3; i += 3) {
-    bgPositions[i] = (Math.random() - 0.5) * 200;
-    bgPositions[i+1] = (Math.random() - 0.5) * 200;
-    bgPositions[i+2] = (Math.random() - 0.5) * 200 - 50;
-  }
-  bgGeometry.setAttribute('position', new THREE.BufferAttribute(bgPositions, 3));
-  const bgMaterial = new THREE.PointsMaterial({
-    color: 0x88aaff,
-    size: 0.3,
-    transparent: true,
-    opacity: 0.6,
-    blending: THREE.AdditiveBlending
-  });
-  const bgStars = new THREE.Points(bgGeometry, bgMaterial);
-  scene.add(bgStars);
+  // --- 渲染后期处理 (泛光 Bloom) ---
+  const renderScene = new THREE.RenderPass(scene, camera);
+  const bloomPass = new THREE.UnrealBloomPass(
+    new THREE.Vector2(window.innerWidth, window.innerHeight),
+    1.5,  // 泛光强度 (strength)
+    0.4,  // 半径 (radius)
+    0.85  // 阈值 (threshold) - 只有高亮部分才发光
+  );
+  const composer = new THREE.EffectComposer(renderer);
+  composer.addPass(renderScene);
+  composer.addPass(bloomPass);
 
-  // --- 2. 生成圣诞树粒子 ---
+  // --- 1. 极光/星空背景 ---
+  const bgGeo = new THREE.BufferGeometry();
+  const bgCount = 3000;
+  const bgPos = new Float32Array(bgCount * 3);
+  const bgCol = new Float32Array(bgCount * 3);
+  for (let i = 0; i < bgCount; i++) {
+    bgPos[i*3] = (Math.random() - 0.5) * 200;
+    bgPos[i*3+1] = (Math.random() - 0.5) * 100 + 20;
+    bgPos[i*3+2] = (Math.random() - 0.5) * 200 - 50;
+    // 蓝绿色极光调
+    bgCol[i*3] = Math.random() * 0.2;
+    bgCol[i*3+1] = Math.random() * 0.8 + 0.2;
+    bgCol[i*3+2] = Math.random() * 0.8 + 0.2;
+  }
+  bgGeo.setAttribute('position', new THREE.BufferAttribute(bgPos, 3));
+  bgGeo.setAttribute('color', new THREE.BufferAttribute(bgCol, 3));
+  const bgMat = new THREE.PointsMaterial({ size: 0.5, vertexColors: true, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending });
+  scene.add(new THREE.Points(bgGeo, bgMat));
+
+  // --- 2. 极致 3D 粒子树 ---
   const treeGroup = new THREE.Group();
+  treeGroup.position.y = -8;
   scene.add(treeGroup);
 
-  // 树的参数
-  const treeHeight = 20;
-  const bottomRadius = 8;
-  const particleCount = 15000;
+  const treeH = 25;
+  const treeR = 9;
+  const pCount = 40000; // 增加粒子密度
+  const treeGeo = new THREE.BufferGeometry();
+  const tPos = new Float32Array(pCount * 3);
+  const tCol = new Float32Array(pCount * 3);
   
-  const geometry = new THREE.BufferGeometry();
-  const positions = new Float32Array(particleCount * 3);
-  const colors = new Float32Array(particleCount * 3);
+  const cGreen = new THREE.Color(0x115522);
+  const cLight = new THREE.Color(0x44ff88);
+  const cRed = new THREE.Color(0xff2255);
+  const cGold = new THREE.Color(0xffcc00);
+  const cWhite = new THREE.Color(0xffffff);
 
-  const color1 = new THREE.Color(0x2a7a3b); // 深绿
-  const color2 = new THREE.Color(0x5fe08c); // 亮绿
-  const color3 = new THREE.Color(0xffffff); // 白色高光
-  const colorRed = new THREE.Color(0xff2a2a); // 红色彩球
-  const colorGold = new THREE.Color(0xffcc00); // 金色
-
-  for (let i = 0; i < particleCount; i++) {
-    // 螺旋分布数学公式
-    const t = Math.random();
-    const y = t * treeHeight - treeHeight / 2; // 从 -10 到 10
-    const r = bottomRadius * (1 - t) * (0.8 + Math.random() * 0.4);
+  for (let i = 0; i < pCount; i++) {
+    // 算法：螺旋形向上
+    const t = Math.pow(Math.random(), 0.8); // 底部更密
+    const y = t * treeH;
+    const r = treeR * (1 - t);
     
-    // 随机角度
+    // 增加一些随机的突刺，模拟真实树叶
+    const offset = (Math.random() - 0.5) * 1.5 * r;
     const theta = Math.random() * Math.PI * 2;
     
-    positions[i * 3] = Math.cos(theta) * r;
-    positions[i * 3 + 1] = y;
-    positions[i * 3 + 2] = Math.sin(theta) * r;
+    tPos[i*3] = Math.cos(theta) * (r + offset);
+    tPos[i*3+1] = y;
+    tPos[i*3+2] = Math.sin(theta) * (r + offset);
 
-    // 颜色混合
-    let mixedColor = color1.clone().lerp(color2, Math.random());
-    // 随机点缀红色和金色
+    // 颜色算法：大部分是绿，随机分布发光彩球
+    let color = cGreen.clone().lerp(cLight, Math.random() * 0.8);
     const rand = Math.random();
-    if (rand > 0.95) mixedColor = colorRed;
-    else if (rand > 0.90) mixedColor = colorGold;
-    else if (rand > 0.85) mixedColor = color3;
-
-    colors[i * 3] = mixedColor.r;
-    colors[i * 3 + 1] = mixedColor.g;
-    colors[i * 3 + 2] = mixedColor.b;
-  }
-
-  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-  const material = new THREE.PointsMaterial({
-    size: 0.15,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.9,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
-  });
-
-  const treeParticles = new THREE.Points(geometry, material);
-  treeGroup.add(treeParticles);
-
-  // --- 3. 金色环绕流光带 ---
-  const pathPoints = [];
-  const turns = 8; // 环绕圈数
-  const pathCount = 800;
-  for (let i = 0; i < pathCount; i++) {
-    const t = i / pathCount;
-    const y = t * treeHeight - treeHeight / 2;
-    const r = bottomRadius * (1 - t) * 1.05; // 稍微比树大一点点
-    const theta = t * Math.PI * 2 * turns;
+    if (rand > 0.96) color = cRed;
+    else if (rand > 0.92) color = cGold;
+    else if (rand > 0.88) color = cWhite;
     
-    pathPoints.push(new THREE.Vector3(
-      Math.cos(theta) * r,
-      y,
-      Math.sin(theta) * r
-    ));
+    // 让部分树叶稍微亮一点，产生泛光
+    if (Math.random() > 0.8) color.multiplyScalar(1.5);
+
+    tCol[i*3] = color.r;
+    tCol[i*3+1] = color.g;
+    tCol[i*3+2] = color.b;
   }
-
-  const pathGeometry = new THREE.BufferGeometry().setFromPoints(pathPoints);
-  // 使用虚线材质模拟流动
-  const pathMaterial = new THREE.LineDashedMaterial({
-    color: 0xffcc00,
-    linewidth: 2,
-    dashSize: 0.5,
-    gapSize: 0.3,
-    transparent: true,
-    opacity: 0.8,
-    blending: THREE.AdditiveBlending
+  treeGeo.setAttribute('position', new THREE.BufferAttribute(tPos, 3));
+  treeGeo.setAttribute('color', new THREE.BufferAttribute(tCol, 3));
+  
+  const treeMat = new THREE.PointsMaterial({
+    size: 0.18, vertexColors: true, transparent: true, opacity: 0.9,
+    blending: THREE.AdditiveBlending, depthWrite: false
   });
-  const pathLine = new THREE.Line(pathGeometry, pathMaterial);
-  pathLine.computeLineDistances(); // 必须调用才能显示虚线
-  treeGroup.add(pathLine);
+  const treePoints = new THREE.Points(treeGeo, treeMat);
+  treeGroup.add(treePoints);
 
-  // --- 4. 顶部星星 ---
-  const starGeo = new THREE.OctahedronGeometry(0.8, 0);
-  const starMat = new THREE.MeshBasicMaterial({ 
-    color: 0xffdd44, 
-    wireframe: true,
-    transparent: true,
-    opacity: 0.9
+  // --- 3. 金色流光环绕带 (采用管道几何体 + 发光材质) ---
+  const curvePoints = [];
+  const turns = 7;
+  for (let i = 0; i <= 200; i++) {
+    const t = i / 200;
+    const y = t * treeH;
+    const r = treeR * (1 - t) + 0.8; // 浮在树表面
+    const theta = t * Math.PI * 2 * turns;
+    curvePoints.push(new THREE.Vector3(Math.cos(theta)*r, y, Math.sin(theta)*r));
+  }
+  const curve = new THREE.CatmullRomCurve3(curvePoints);
+  const tubeGeo = new THREE.TubeGeometry(curve, 300, 0.08, 8, false);
+  const tubeMat = new THREE.MeshBasicMaterial({ 
+    color: 0xffcc00, transparent: true, opacity: 0.8, 
+    blending: THREE.AdditiveBlending 
   });
+  const lightTube = new THREE.Mesh(tubeGeo, tubeMat);
+  treeGroup.add(lightTube);
+
+  // 流动的光点
+  const flowGeo = new THREE.BufferGeometry();
+  const flowCount = 1000;
+  const flowPos = new Float32Array(flowCount * 3);
+  for(let i=0; i<flowCount; i++) {
+    const p = curve.getPoint(Math.random());
+    flowPos[i*3] = p.x; flowPos[i*3+1] = p.y; flowPos[i*3+2] = p.z;
+  }
+  flowGeo.setAttribute('position', new THREE.BufferAttribute(flowPos, 3));
+  const flowMat = new THREE.PointsMaterial({ 
+    color: 0xffdd55, size: 0.3, transparent: true, blending: THREE.AdditiveBlending 
+  });
+  treeGroup.add(new THREE.Points(flowGeo, flowMat));
+
+  // --- 4. 顶部发光星 ---
+  const starGeo = new THREE.OctahedronGeometry(1.2, 0);
+  const starMat = new THREE.MeshBasicMaterial({ color: 0xffdd44, wireframe: true, transparent: true, opacity: 0.9 });
   const star = new THREE.Mesh(starGeo, starMat);
-  star.position.y = treeHeight / 2 + 1;
+  star.position.y = treeH + 1.5;
   treeGroup.add(star);
 
-  // --- 5. 底部雪地波纹粒子 ---
+  // --- 5. 地面雪地波纹 ---
   const groundGeo = new THREE.BufferGeometry();
-  const groundCount = 5000;
-  const groundPositions = new Float32Array(groundCount * 3);
-  for (let i = 0; i < groundCount; i++) {
-    // 极坐标生成同心圆
-    const r = Math.random() * 15;
+  const gCount = 10000;
+  const gPos = new Float32Array(gCount * 3);
+  const gCol = new Float32Array(gCount * 3);
+  for (let i = 0; i < gCount; i++) {
+    const r = Math.pow(Math.random(), 0.5) * 25;
     const theta = Math.random() * Math.PI * 2;
-    groundPositions[i * 3] = Math.cos(theta) * r;
-    groundPositions[i * 3 + 1] = -treeHeight / 2 - 0.5;
-    groundPositions[i * 3 + 2] = Math.sin(theta) * r;
+    gPos[i*3] = Math.cos(theta) * r;
+    gPos[i*3+1] = -0.5;
+    gPos[i*3+2] = Math.sin(theta) * r;
+    
+    // 波纹发光：离中心越近越亮
+    const brightness = Math.max(0, 1 - r/25);
+    gCol[i*3] = 0.4 * brightness;
+    gCol[i*3+1] = 0.6 * brightness;
+    gCol[i*3+2] = 1.0 * brightness;
   }
-  groundGeo.setAttribute('position', new THREE.BufferAttribute(groundPositions, 3));
-  const groundMat = new THREE.PointsMaterial({
-    color: 0xaaccff,
-    size: 0.1,
-    transparent: true,
-    opacity: 0.5,
-    blending: THREE.AdditiveBlending
-  });
-  const groundPoints = new THREE.Points(groundGeo, groundMat);
-  scene.add(groundPoints);
+  groundGeo.setAttribute('position', new THREE.BufferAttribute(gPos, 3));
+  groundGeo.setAttribute('color', new THREE.BufferAttribute(gCol, 3));
+  const gMat = new THREE.PointsMaterial({ size: 0.2, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending });
+  scene.add(new THREE.Points(groundGeo, gMat));
 
-  // --- 6. 飘雪粒子 ---
+  // --- 6. 飘雪 (前景/背景) ---
   const snowGeo = new THREE.BufferGeometry();
-  const snowCount = 1000;
-  const snowPositions = new Float32Array(snowCount * 3);
-  for (let i = 0; i < snowCount * 3; i += 3) {
-    snowPositions[i] = (Math.random() - 0.5) * 60;
-    snowPositions[i+1] = (Math.random() - 0.5) * 40;
-    snowPositions[i+2] = (Math.random() - 0.5) * 60;
+  const sCount = 1500;
+  const sPos = new Float32Array(sCount * 3);
+  for (let i = 0; i < sCount * 3; i += 3) {
+    sPos[i] = (Math.random() - 0.5) * 100;
+    sPos[i+1] = (Math.random() - 0.5) * 60;
+    sPos[i+2] = (Math.random() - 0.5) * 80 + 10;
   }
-  snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPositions, 3));
-  const snowMat = new THREE.PointsMaterial({
-    color: 0xffffff,
-    size: 0.2,
-    transparent: true,
-    opacity: 0.8,
-    blending: THREE.AdditiveBlending
-  });
+  snowGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+  const snowMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.25, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending });
   const snow = new THREE.Points(snowGeo, snowMat);
   scene.add(snow);
 
-  // --- 7. 鼠标交互 ---
-  let mouseX = 0;
-  let mouseY = 0;
+  // --- 相机互动 ---
+  let mouseX = 0, mouseY = 0;
   window.addEventListener('mousemove', (e) => {
     mouseX = (e.clientX - window.innerWidth / 2) * 0.05;
     mouseY = (e.clientY - window.innerHeight / 2) * 0.05;
   });
 
-  // --- 动画循环 ---
   const clock = new THREE.Clock();
+  let animId;
 
   function animate() {
-    requestAnimationFrame(animate);
+    animId = requestAnimationFrame(animate);
     const time = clock.getElapsedTime();
 
-    // 树体缓慢旋转
-    treeGroup.rotation.y = time * 0.2;
+    // 树体缓慢自转
+    treeGroup.rotation.y = time * 0.15;
     
-    // 星星自转与呼吸
-    star.rotation.y = time * 2;
-    star.rotation.x = time * 1.5;
-    star.scale.setScalar(1 + Math.sin(time * 3) * 0.1);
+    // 星星自转
+    star.rotation.y = time * 1.5;
+    star.rotation.x = time * 1.2;
+    star.scale.setScalar(1 + Math.sin(time * 3) * 0.15);
 
-    // 虚线流光动画 (调整 dashOffset)
-    pathLine.material.dashOffset = -time * 2;
-
-    // 飘雪下落
+    // 飘雪动画
     const positions = snow.geometry.attributes.position.array;
     for (let i = 1; i < positions.length; i += 3) {
-      positions[i] -= 0.05; // Y轴下落
-      if (positions[i] < -20) {
-        positions[i] = 20;
-      }
+      positions[i] -= 0.08;
+      if (positions[i] < -30) positions[i] = 30;
     }
     snow.geometry.attributes.position.needsUpdate = true;
 
-    // 星空缓缓移动
-    bgStars.rotation.y = time * 0.02;
-
-    // 相机视差 (鼠标跟随)
+    // 相机视差
     camera.position.x += (mouseX - camera.position.x) * 0.05;
     camera.position.y += (-mouseY + 5 - camera.position.y) * 0.05;
-    camera.lookAt(0, 0, 0);
+    camera.lookAt(0, 5, 0);
 
-    renderer.render(scene, camera);
+    // 使用 Composer 渲染（带泛光）
+    composer.render();
   }
 
-  // 窗口尺寸自适应
   window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    composer.setSize(window.innerWidth, window.innerHeight);
   });
 
-  // 隐藏加载提示并开始动画
-  document.getElementById('loading').style.opacity = '0';
-  setTimeout(() => document.getElementById('loading').remove(), 1000);
-  
+  document.getElementById('loading').style.display = 'none';
   animate();
 })();
 
 /* =========================================================
-   3. 圣诞音乐（Web Audio API）
+   3. 圣诞音乐
    ========================================================= */
 (function christmasMusic() {
   const NOTE_FREQ = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25 };
@@ -448,8 +392,7 @@
     const o2 = audioCtx.createOscillator();
     o2.type = 'triangle'; o2.frequency.value = freq * 2;
     const g2 = audioCtx.createGain(); g2.gain.value = 0.15;
-    o2.connect(g2); g2.connect(gain);
-    o1.connect(gain);
+    o2.connect(g2); g2.connect(gain); o1.connect(gain);
     gain.gain.setValueAtTime(0.0001, time);
     gain.gain.linearRampToValueAtTime(0.25, time + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.0001, time + dur * 2);
@@ -485,8 +428,7 @@
       if (schedulerId) clearInterval(schedulerId);
       schedulerId = setInterval(scheduler, 40);
       scheduler();
-      btn.classList.add('playing');
-      icon.textContent = '🎶';
+      btn.classList.add('playing'); icon.textContent = '🎶';
     } else {
       if (schedulerId) { clearInterval(schedulerId); schedulerId = null; }
       if (audioCtx) {
@@ -494,8 +436,7 @@
         masterGain.gain.setValueAtTime(masterGain.gain.value, audioCtx.currentTime);
         masterGain.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.1);
       }
-      btn.classList.remove('playing');
-      icon.textContent = '🎵';
+      btn.classList.remove('playing'); icon.textContent = '🎵';
     }
   });
 })();
